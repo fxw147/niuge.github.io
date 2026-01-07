@@ -1,0 +1,484 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u20320 \u26159 \u30495 \u30340 \'93\u22833 \u36133 \'94\u20102 \u65292 \u36824 \u26159 \u21482 \u26159 \'93\u30130 \u24811 \'94\u20102 \u65311 - \u20114 \u21160 \u25351 \u21335 </title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">\
+    <style>\
+        body \{ font-family: 'Noto Sans SC', sans-serif; background-color: #fdfbf7; color: #2d3748; \}\
+        .chart-container \{ \
+            position: relative; \
+            width: 100%; \
+            max-width: 600px; \
+            margin-left: auto; \
+            margin-right: auto; \
+            height: 300px; \
+            max-height: 400px; \
+        \}\
+        @media (min-width: 768px) \{ .chart-container \{ height: 350px; \} \}\
+        .card-hover \{ transition: transform 0.2s, box-shadow 0.2s; \}\
+        .card-hover:hover \{ transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); \}\
+        .active-nav \{ border-bottom: 2px solid #ed8936; color: #c05621; font-weight: 700; \}\
+    </style>\
+    <!-- Chosen Palette: Warm Neutrals & Energetic Accents (Background: #fdfbf7, Text: #2d3748, Accents: #ed8936 (Orange), #4299e1 (Blue), #48bb78 (Green)) -->\
+    <!-- Application Structure Plan: A linear interactive narrative ("Scrollytelling" style) combined with a dashboard feel. \
+         1. Hero Section: Sets the stage with the core question.\
+         2. Concept Decoder: Interactive cards to distinguish Fatigue vs. Failure.\
+         3. The Science Lab: Interactive visualizations for the "40% Rule" and "Supercompensation" (Chart.js) to explain WHY we feel what we feel.\
+         4. Diagnostic Clinic: A logic-based quiz tool to help the user determine their current state and get tailored advice.\
+         5. Action Plan: Summary of takeaways.\
+         This structure moves from definition to mechanism, then to application, mirroring the learning process. -->\
+    <!-- Visualization & Content Choices: \
+         1. Intro: Text & minimal UI to set context.\
+         2. Comparison: Side-by-side cards for Fatigue vs Failure.\
+         3. 40% Rule: A custom HTML/CSS progress bar that reveals hidden potential on interaction. Goal: Visualize the brain's "lie".\
+         4. Supercompensation: Chart.js Line Chart. Goal: Show how "failure" leads to growth over time. User clicks "Train" to see the curve dip and rise.\
+         5. Quiz: JS-driven decision tree. Goal: Personalize the insights.\
+         6. NO SVG/Mermaid used. -->\
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->\
+</head>\
+<body class="antialiased min-h-screen flex flex-col">\
+\
+    <!-- Navigation -->\
+    <nav class="sticky top-0 z-50 bg-[#fdfbf7]/95 backdrop-blur shadow-sm border-b border-gray-200">\
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">\
+            <div class="flex justify-between h-16">\
+                <div class="flex items-center">\
+                    <span class="font-bold text-xl text-gray-800 tracking-tight">\uc0\u20869 \u32791 \u25351 \u21335 </span>\
+                </div>\
+                <div class="flex space-x-4 items-center overflow-x-auto">\
+                    <button onclick="scrollToSection('intro')" class="nav-item active-nav px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">\uc0\u22256 \u24785 </button>\
+                    <button onclick="scrollToSection('concepts')" class="nav-item px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">\uc0\u23450 \u20041 </button>\
+                    <button onclick="scrollToSection('science')" class="nav-item px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">\uc0\u21407 \u29702 </button>\
+                    <button onclick="scrollToSection('diagnosis')" class="nav-item px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">\uc0\u33258 \u27979 </button>\
+                </div>\
+            </div>\
+        </div>\
+    </nav>\
+\
+    <!-- Main Content -->\
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">\
+\
+        <!-- SECTION 1: INTRO -->\
+        <section id="intro" class="scroll-mt-24">\
+            <div class="text-center space-y-6">\
+                <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">\
+                    \uc0\u20320 \u26159 \u30495 \u30340 <span class="text-red-600">\'93\u22833 \u36133 \'94</span>\u20102 \u65292 <br>\u36824 \u26159 \u21482 \u26159 <span class="text-orange-500">\'93\u30130 \u24811 \'94</span>\u20102 \u65311 \
+                </h1>\
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">\
+                    \uc0\u22312 \'93\u20851 \u27880 \u20570 \u20107 \'94\u19982 \'93\u20851 \u27880 \u24863 \u21463 \'94\u20043 \u38388 \u65292 \u25105 \u20204 \u24120 \u24120 \u38519 \u20837 \u20004 \u38590 \u12290 \u36825 \u19981 \u20165 \u20165 \u26159 \u19968 \u36947 \u36873 \u25321 \u39064 \u65292 \u26356 \u26159 \u20851 \u20110 \u22914 \u20309 \u31649 \u29702 \u36523 \u24515 \u33021 \u37327 \u30340 \u24517 \u20462 \u35838 \u12290 \u26412 \u25351 \u21335 \u23558 \u24102 \u20320 \u20174 \u31185 \u23398 \u35282 \u24230 \u25286 \u35299 \'93\u32047 \'94\u30340 \u30495 \u30456 \u12290 \
+                </p>\
+                <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 text-left relative overflow-hidden">\
+                    <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>\
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">\uc0\u55358 \u56596  \u22823 \u24072 \u30340 \u24726 \u35770 </h3>\
+                    <p class="text-gray-700 mb-4">\
+                        \uc0\u22823 \u24072 \u35828 \u65306 \'93\u21035 \u31649 \u24863 \u21463 \u65292 \u21482 \u31649 \u20570 \u20107 \u12290 \'94<br>\
+                        \uc0\u24515 \u29702 \u23398 \u35828 \u65306 \'93\u35201 \u30475 \u35265 \u24773 \u32490 \u65292 \u25509 \u32435 \u33030 \u24369 \u12290 \'94\
+                    </p>\
+                    <p class="text-gray-600 text-sm italic">\
+                        \uc0\u20160 \u20040 \u26102 \u20505 \u35813 \u30828 \u30528 \u22836 \u30382 \'93\u27515 \u30933 \'94\u65311 \u20160 \u20040 \u26102 \u20505 \u35813 \u25918 \u36807 \u33258 \u24049 \u21435 \'93\u30103 \u24840 \'94\u65311 \u31572 \u26696 \u34255 \u22312 \u19979 \u38754 \u20004 \u20010 \u27010 \u24565 \u30340 \u21306 \u21035 \u37324 \u12290 \
+                    </p>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <!-- SECTION 2: CONCEPTS (Fatigue vs Failure) -->\
+        <section id="concepts" class="scroll-mt-24 bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-gray-100">\
+            <div class="mb-6 border-b border-gray-100 pb-4">\
+                <h2 class="text-2xl font-bold text-gray-900">\uc0\u26680 \u24515 \u27010 \u24565 \u36776 \u26512 </h2>\
+                <p class="text-gray-500 mt-2">\uc0\u28857 \u20987 \u21345 \u29255 \u26597 \u30475 \u35814 \u32454 \u23450 \u20041 \u19982 \u24212 \u23545 \u31574 \u30053 \u12290 </p>\
+            </div>\
+\
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">\
+                <!-- Fatigue Card -->\
+                <div onclick="toggleCard('fatigue-detail')" class="cursor-pointer group relative overflow-hidden rounded-xl bg-orange-50 border border-orange-100 p-6 hover:shadow-md transition-all">\
+                    <div class="flex justify-between items-start mb-4">\
+                        <div class="bg-orange-100 p-2 rounded-lg">\
+                            <span class="text-2xl">\uc0\u55357 \u56875 </span>\
+                        </div>\
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 px-2 py-1 rounded-full">\uc0\u20027 \u35266 \u24863 \u21463 </span>\
+                    </div>\
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">Fatigue (\uc0\u30130 \u21171 \u24863 )</h3>\
+                    <p class="text-gray-600 text-sm mb-4">\uc0\u22823 \u33041 \u21046 \u36896 \u30340 \'93\u24187 \u35273 \'94\u65292 \u20026 \u20102 \u30465 \u30005 \u32780 \u21457 \u20986 \u30340 \u34394 \u20551 \u35686 \u25253 \u12290 </p>\
+                    <div id="fatigue-detail" class="hidden text-sm text-gray-700 space-y-2 border-t border-orange-200 pt-3 animate-fade-in">\
+                        <p><strong>\uc0\u29305 \u24449 \u65306 </strong>\u32908 \u32905 \u37240 \u30171 \u12289 \u24515 \u36339 \u21152 \u36895 \u12289 \u22823 \u33041 \u23574 \u21483 \'93\u19981 \u34892 \u20102 \'94\u12290 </p>\
+                        <p><strong>\uc0\u30495 \u30456 \u65306 </strong>\u36523 \u20307 \u24182 \u26410 \u36879 \u25903 \u65292 \u22823 \u33041 \u22312 \u20445 \u25252 \u24615 \'93\u21049 \u36710 \'94\u12290 </p>\
+                        <p><strong>\uc0\u23545 \u31574 \u65306 </strong><span class="font-bold text-orange-600">\u26080 \u35270 \u24863 \u21463 \u65292 \u31435 \u21363 \u34892 \u21160 \u12290 </span>\u34892 \u21160 \u26159 \u21807 \u19968 \u30340 \u35299 \u33647 \u12290 </p>\
+                    </div>\
+                    <div class="text-center text-orange-400 text-xs mt-2 group-hover:hidden">\uc0\u28857 \u20987 \u23637 \u24320 \u35814 \u24773  \u9660 </div>\
+                </div>\
+\
+                <!-- Failure Card -->\
+                <div onclick="toggleCard('failure-detail')" class="cursor-pointer group relative overflow-hidden rounded-xl bg-red-50 border border-red-100 p-6 hover:shadow-md transition-all">\
+                    <div class="flex justify-between items-start mb-4">\
+                        <div class="bg-red-100 p-2 rounded-lg">\
+                            <span class="text-2xl">\uc0\u55357 \u57041 </span>\
+                        </div>\
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-100 px-2 py-1 rounded-full">\uc0\u23458 \u35266 \u20107 \u23454 </span>\
+                    </div>\
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">Failure (\uc0\u21147 \u31469 /\u22833 \u36133 )</h3>\
+                    <p class="text-gray-600 text-sm mb-4">\uc0\u33021 \u37327 \u24443 \u24213 \u32791 \u23613 \u65292 \u29289 \u29702 \u23618 \u38754 \u19978 \u30340 \'93\u26080 \u27861 \u25191 \u34892 \'94\u12290 </p>\
+                    <div id="failure-detail" class="hidden text-sm text-gray-700 space-y-2 border-t border-red-200 pt-3 animate-fade-in">\
+                        <p><strong>\uc0\u29305 \u24449 \u65306 </strong>\u25340 \u23613 \u20840 \u21147 \u20063 \u26080 \u27861 \u23436 \u25104 \u21160 \u20316 \u65292 \u31995 \u32479 \u24615 \u23849 \u28291 \u39118 \u38505 \u12290 </p>\
+                        <p><strong>\uc0\u30495 \u30456 \u65306 </strong>\u36523 \u20307 \u30495 \u27491 \u30340 \u26497 \u38480 \u65292 \u25110 \u32773 \u26159 \u28145 \u23618 \u30340 \u24515 \u29702 \u20518 \u24608 \u12290 </p>\
+                        <p><strong>\uc0\u23545 \u31574 \u65306 </strong><span class="font-bold text-red-600">\u31435 \u21051 \u20572 \u27490 \u65292 \u19987 \u27880 \u24674 \u22797 \u12290 </span>\u20241 \u24687 \u26159 \u26368 \u39640 \u32423 \u30340 \u33258 \u24459 \u12290 </p>\
+                    </div>\
+                    <div class="text-center text-red-400 text-xs mt-2 group-hover:hidden">\uc0\u28857 \u20987 \u23637 \u24320 \u35814 \u24773  \u9660 </div>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <!-- SECTION 3: THE SCIENCE (Charts) -->\
+        <section id="science" class="scroll-mt-24 space-y-12">\
+            \
+            <!-- 40% Rule Visualization -->\
+            <div>\
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">\uc0\u55358 \u56800  \u22823 \u33041 \u30340 \'9340%\u27861 \u21017 \'94</h2>\
+                <p class="text-gray-600 mb-6">\uc0\u21069 \u28023 \u35961 \u31361 \u20987 \u38431 \u38431 \u21592  David Goggins \u25552 \u20986 \u65306 \u24403 \u20320 \u35273 \u24471 \u23436 \u20840 \u36879 \u25903 \u26102 \u65292 \u20854 \u23454 \u20320 \u21482 \u21457 \u25381 \u20102 \u28508 \u33021 \u30340  40%\u12290 </p>\
+                \
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">\
+                    <div class="mb-2 flex justify-between text-sm font-medium text-gray-600">\
+                        <span>\uc0\u24403 \u21069 \u24863 \u30693 \u65306 \u25105 \u30495 \u30340 \u19981 \u34892 \u20102 </span>\
+                        <span id="potential-text">\uc0\u21097 \u20313 \u28508 \u33021 \u65306 \u26410 \u30693 </span>\
+                    </div>\
+                    <div class="relative w-full h-12 bg-gray-200 rounded-full overflow-hidden cursor-pointer" onclick="unlockPotential()">\
+                        <!-- The 40% bar -->\
+                        <div class="absolute top-0 left-0 h-full bg-orange-500 flex items-center justify-center text-white font-bold transition-all duration-1000" style="width: 40%;">\
+                            40% \uc0\u30130 \u21171 \u28857 \
+                        </div>\
+                        <!-- The hidden 60% -->\
+                        <div id="hidden-potential" class="absolute top-0 left-[40%] h-full bg-green-500 w-0 flex items-center justify-center text-white font-bold transition-all duration-1000 opacity-0">\
+                            60% \uc0\u38544 \u34255 \u28508 \u33021 \
+                        </div>\
+                        <div id="lock-overlay" class="absolute inset-0 bg-gray-900/10 flex items-center justify-center hover:bg-gray-900/5 transition">\
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-bold shadow text-gray-700">\uc0\u55357 \u56390  \u28857 \u20987 \u31361 \u30772 \u22823 \u33041 \u23553 \u38145 </span>\
+                        </div>\
+                    </div>\
+                    <p id="unlock-msg" class="text-center text-sm mt-4 text-gray-500 italic h-6 transition-opacity duration-500 opacity-0">\
+                        \'93\uc0\u32047 \'94\u24448 \u24448 \u26159 \u22823 \u33041 \u30340 \u35854 \u35328 \u12290 \u34892 \u21160 \u20043 \u21518 \u65292 \u22810 \u24052 \u33018 \u25165 \u20250 \u20998 \u27852 \u12290 \
+                    </p>\
+                </div>\
+            </div>\
+\
+            <!-- Supercompensation Chart -->\
+            <div>\
+                <div class="flex justify-between items-end mb-4">\
+                    <div>\
+                        <h2 class="text-2xl font-bold text-gray-900">\uc0\u55357 \u56520  \u22833 \u36133 \u26159 \u25104 \u38271 \u30340 \u35746 \u21333 </h2>\
+                        <p class="text-gray-600 text-sm mt-1">\uc0\u36816 \u21160 \u29983 \u29702 \u23398 \u20013 \u30340 \'93\u36229 \u37327 \u24674 \u22797 \'94\u21407 \u29702 \u65306 \u20026 \u20160 \u20040 \u21147 \u31469 \u65288 Failed rep\u65289 \u26368 \u23453 \u36149 \u65311 </p>\
+                    </div>\
+                    <button onclick="simulateTraining()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow transition-colors transform active:scale-95">\
+                        \uc0\u24320 \u22987 \u35757 \u32451  (\u28857 \u20987 )\
+                    </button>\
+                </div>\
+\
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">\
+                    <div class="chart-container">\
+                        <canvas id="growthChart"></canvas>\
+                    </div>\
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-center">\
+                        <div class="p-2 bg-blue-50 rounded text-blue-800">\
+                            <strong>1. \uc0\u21050 \u28608 /\u30772 \u22351 </strong><br>\u20030 \u19981 \u36215 \u26469 \u30340 \u37027 \u19968 \u21051 \u65292 \u23601 \u26159 \u21521 \u36523 \u20307 \u19979 \'93\u21464 \u24378 \u35746 \u21333 \'94\u12290 \
+                        </div>\
+                        <div class="p-2 bg-green-50 rounded text-green-800">\
+                            <strong>2. \uc0\u20241 \u24687 /\u24674 \u22797 </strong><br>\u21482 \u26377 \u30561 \u35273 \u21644 \u20241 \u24687 \u26102 \u65292 \u36523 \u20307 \u25165 \u22312 \u22788 \u29702 \u35746 \u21333 \u12290 \
+                        </div>\
+                        <div class="p-2 bg-purple-50 rounded text-purple-800">\
+                            <strong>3. \uc0\u36229 \u37327 \u24674 \u22797 </strong><br>\u36523 \u20307 \u20026 \u20102 \u24212 \u23545 \u19979 \u27425 \u25361 \u25112 \u65292 \u25226 \u33258 \u24049 \u20462 \u34917 \u24471 \u26356 \u24378 \u12290 \
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <!-- SECTION 4: DIAGNOSIS (Self Test) -->\
+        <section id="diagnosis" class="scroll-mt-24">\
+            <div class="bg-indigo-50 rounded-2xl p-8 border border-indigo-100">\
+                <h2 class="text-2xl font-bold text-indigo-900 mb-2">\uc0\u55357 \u56590  \u28789 \u39746 \u25335 \u38382 \u65306 \u20320 \u26159 \u21738 \u31181 \'93\u32047 \'94\u65311 </h2>\
+                <p class="text-indigo-700 mb-8">\uc0\u19981 \u30693 \u36947 \u35813 \u36924 \u33258 \u24049 \u19968 \u25226 \u36824 \u26159 \u35813 \u25918 \u36807 \u33258 \u24049 \u65311 \u35802 \u23454 \u22238 \u31572 \u19979 \u38754 \u30340 \u38382 \u39064 \u65292 \u33719 \u21462 \u21363 \u26102 \u24314 \u35758 \u12290 </p>\
+\
+                <div id="quiz-container" class="max-w-xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">\
+                    <!-- Step 1 -->\
+                    <div id="step-1" class="p-8 text-center animate-fade-in">\
+                        <div class="text-4xl mb-4">\uc0\u55356 \u57262 </div>\
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">\uc0\u27979 \u35797 \u19968 \u65306 \u28216 \u25103 \u27979 \u35797 \u27861 </h3>\
+                        <p class="text-gray-600 mb-8">\uc0\u22914 \u26524 \u29616 \u22312 \u20801 \u35768 \u20320 \u24443 \u24213 \u25918 \u19979 \u24037 \u20316 \u65292 \u21435 \u29609 \u20320 \u26368 \u29233 \u30340 \u28216 \u25103 \u25110 \u21047 \u30701 \u35270 \u39057 \u65292 \u20320 \u20250 \u31435 \u21051 \u31934 \u31070 \u28949 \u21457 \u21527 \u65311 </p>\
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">\
+                            <button onclick="handleQuiz(1, 'yes')" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold transition w-full sm:w-auto">\
+                                \uc0\u20250 \u65281 \u31435 \u39532 \u26469 \u21170 \u65281 \
+                            </button>\
+                            <button onclick="handleQuiz(1, 'no')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-bold transition w-full sm:w-auto">\
+                                \uc0\u19981 \u20250 \u65292 \u36824 \u26159 \u35273 \u24471 \u32047 \
+                            </button>\
+                        </div>\
+                    </div>\
+\
+                    <!-- Step 2 (Progress Check - for Burnout path) -->\
+                    <div id="step-2" class="hidden p-8 text-center animate-fade-in">\
+                        <div class="text-4xl mb-4">\uc0\u55357 \u56522 </div>\
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">\uc0\u27979 \u35797 \u20108 \u65306 \u36827 \u24230 \u26465 \u27979 \u35797 \u27861 </h3>\
+                        <p class="text-gray-600 mb-8">\uc0\u36825 \u20214 \u20107 \u34429 \u28982 \u30171 \u33510 \u65292 \u36890 \u36807 \u22362 \u25345 \u65292 \u20320 \u33021 \u30475 \u21040 \u24494 \u23567 \u30340 \u36827 \u27493 \u21527 \u65288 \u27604 \u22914 \u25484 \u25569 \u20102 \u26032 \u35789 \u12289 \u29702 \u28165 \u20102 \u36923 \u36753 \u65289 \u65311 </p>\
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">\
+                            <button onclick="handleQuiz(2, 'yes')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold transition w-full sm:w-auto">\
+                                \uc0\u33021 \u30475 \u21040 \u36827 \u27493 \
+                            </button>\
+                            <button onclick="handleQuiz(2, 'no')" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-bold transition w-full sm:w-auto">\
+                                \uc0\u27627 \u26080 \u36215 \u33394 \u65292 \u36234 \u26469 \u36234 \u31967 \
+                            </button>\
+                        </div>\
+                    </div>\
+\
+                    <!-- Result: Fatigue/Laziness -->\
+                    <div id="result-fatigue" class="hidden p-8 text-center bg-orange-50 animate-fade-in">\
+                        <h3 class="text-2xl font-bold text-orange-700 mb-4">\uc0\u32467 \u35770 \u65306 \u20320 \u26159 \'93\u25042 \u24816 \'94 (Fatigue)</h3>\
+                        <p class="text-gray-700 mb-6">\uc0\u21035 \u25214 \u20511 \u21475 \u20102 \u65292 \u36825 \u26159 \u22823 \u33041 \u30340 \'93\u20551 \u24615 \u30130 \u21171 \'94\u12290 </p>\
+                        <div class="bg-white p-4 rounded border border-orange-200 text-left">\
+                            <p class="font-bold text-orange-800 mb-2">\uc0\u55357 \u56458  \u22788 \u26041 \u65306 \u34892 \u21160 </p>\
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">\
+                                <li>\uc0\u19981 \u35201 \u24605 \u32771 \u65292 \u30452 \u25509 \u19978 \u25163 \u20570  5 \u20998 \u38047 \u12290 </li>\
+                                <li>\uc0\u36825 \u26159 \u20320 \u22312 \u21521 \u36523 \u20307 \u19979 \'93\u21464 \u24378 \u35746 \u21333 \'94\u12290 </li>\
+                                <li>\uc0\u21482 \u35201 \u21160 \u36215 \u26469 \u65292 \u28966 \u34385 \u23601 \u20250 \u28895 \u28040 \u20113 \u25955 \u12290 </li>\
+                            </ul>\
+                        </div>\
+                        <button onclick="resetQuiz()" class="mt-6 text-sm text-gray-500 hover:text-gray-800 underline">\uc0\u37325 \u26032 \u27979 \u35797 </button>\
+                    </div>\
+\
+                    <!-- Result: Growing Pain -->\
+                    <div id="result-growth" class="hidden p-8 text-center bg-blue-50 animate-fade-in">\
+                        <h3 class="text-2xl font-bold text-blue-700 mb-4">\uc0\u32467 \u35770 \u65306 \u36825 \u26159 \'93\u29983 \u38271 \u30171 \'94</h3>\
+                        <p class="text-gray-700 mb-6">\uc0\u34429 \u28982 \u30171 \u33510 \u65292 \u20294 \u20320 \u27491 \u22312 \u21464 \u24378 \u12290 \u36825 \u26159 \u40654 \u26126 \u21069 \u30340 \u40657 \u26263 \u12290 </p>\
+                        <div class="bg-white p-4 rounded border border-blue-200 text-left">\
+                            <p class="font-bold text-blue-800 mb-2">\uc0\u55357 \u56458  \u22788 \u26041 \u65306 \u22362 \u25345  (Push)</p>\
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">\
+                                <li>\uc0\u20445 \u25345 \u33410 \u22863 \u65292 \u19981 \u35201 \u20572 \u19979 \u12290 </li>\
+                                <li>\uc0\u19987 \u27880 \u20110 \u24494 \u23567 \u30340 \u36827 \u27493 \u65292 \u32780 \u38750 \u25972 \u20307 \u30340 \u30171 \u33510 \u12290 </li>\
+                                <li>\uc0\u21578 \u35785 \u33258 \u24049 \u65306 \u25105 \u30340 \u33021 \u21147 \u27491 \u22312 \u34987 \u25193 \u23481 \u12290 </li>\
+                            </ul>\
+                        </div>\
+                        <button onclick="resetQuiz()" class="mt-6 text-sm text-gray-500 hover:text-gray-800 underline">\uc0\u37325 \u26032 \u27979 \u35797 </button>\
+                    </div>\
+\
+                    <!-- Result: True Burnout -->\
+                    <div id="result-burnout" class="hidden p-8 text-center bg-red-50 animate-fade-in">\
+                        <h3 class="text-2xl font-bold text-red-700 mb-4">\uc0\u32467 \u35770 \u65306 \u30495 \u30340 \'93\u36879 \u25903 \'94 (Burnout)</h3>\
+                        <p class="text-gray-700 mb-6">\uc0\u36825 \u26159 \u27515 \u32993 \u21516 \u12290 \u20320 \u30340 \u36523 \u24515 \u27491 \u22312 \u32463 \u21382 \u30495 \u27491 \u30340  Failure\u12290 </p>\
+                        <div class="bg-white p-4 rounded border border-red-200 text-left">\
+                            <p class="font-bold text-red-800 mb-2">\uc0\u55357 \u56458  \u22788 \u26041 \u65306 \u31435 \u21051 \u20241 \u24687 </p>\
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">\
+                                <li>\uc0\u31435 \u21051 \u27490 \u25439 \u65292 \u19981 \u35201 \u38519 \u20837 \u27785 \u27809 \u25104 \u26412 \u12290 </li>\
+                                <li>\uc0\u21435 \u30561 \u35273 \u65292 \u21435 \u29420 \u22788 \u65292 \u21435 \u20462 \u34892 \u12290 </li>\
+                                <li>\uc0\u19981 \u35201 \u26377 \u36127 \u32618 \u24863 \u65292 \u36825 \u26159 \u20320 \u22312 \'93\u31561 \u24453 \u21040 \u36135 \'94\u12290 </li>\
+                            </ul>\
+                        </div>\
+                        <button onclick="resetQuiz()" class="mt-6 text-sm text-gray-500 hover:text-gray-800 underline">\uc0\u37325 \u26032 \u27979 \u35797 </button>\
+                    </div>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <!-- SECTION 5: CONCLUSION -->\
+        <section class="text-center py-12 border-t border-gray-200">\
+            <h2 class="text-xl font-bold text-gray-900 mb-4">\uc0\u26368 \u21518 \u30340 \u24635 \u32467 </h2>\
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">\
+                <div class="p-4 bg-orange-100 rounded-lg text-orange-900">\
+                    <div class="font-bold mb-1">Fatigue (\uc0\u20551 \u24615 \u30130 \u21171 )</div>\
+                    <div class="text-sm">\uc0\u20851 \u27880 \u20570 \u20107 \u65292 \u19979 \u35746 \u21333 \u12290 </div>\
+                </div>\
+                <div class="p-4 bg-green-100 rounded-lg text-green-900">\
+                    <div class="font-bold mb-1">Burnout (\uc0\u30495 \u30340 \u36879 \u25903 )</div>\
+                    <div class="text-sm">\uc0\u20851 \u27880 \u24863 \u21463 \u65292 \u31561 \u25910 \u36135 \u12290 </div>\
+                </div>\
+            </div>\
+        </section>\
+\
+    </main>\
+\
+    <!-- Footer -->\
+    <footer class="bg-gray-50 border-t border-gray-200 py-8">\
+        <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-500">\
+            <p>\'a9 2024 \uc0\u36523 \u24515 \u33021 \u37327 \u31649 \u29702 \u25351 \u21335  | \u22522 \u20110 \u24515 \u29702 \u23398 \u19982 \u36816 \u21160 \u29983 \u29702 \u23398 \u21407 \u29702 </p>\
+        </div>\
+    </footer>\
+\
+    <!-- JavaScript Logic -->\
+    <script>\
+        // --- Navigation Logic ---\
+        function scrollToSection(id) \{\
+            const element = document.getElementById(id);\
+            if (element) \{\
+                element.scrollIntoView(\{ behavior: 'smooth' \});\
+                updateActiveNav(id);\
+            \}\
+        \}\
+\
+        function updateActiveNav(activeId) \{\
+            document.querySelectorAll('.nav-item').forEach(btn => \{\
+                btn.classList.remove('active-nav');\
+                if (btn.getAttribute('onclick').includes(activeId)) \{\
+                    btn.classList.add('active-nav');\
+                \}\
+            \});\
+        \}\
+\
+        // --- Interaction: Cards ---\
+        function toggleCard(detailId) \{\
+            const detail = document.getElementById(detailId);\
+            if (detail.classList.contains('hidden')) \{\
+                detail.classList.remove('hidden');\
+            \} else \{\
+                detail.classList.add('hidden');\
+            \}\
+        \}\
+\
+        // --- Interaction: 40% Rule ---\
+        function unlockPotential() \{\
+            const hiddenBar = document.getElementById('hidden-potential');\
+            const overlay = document.getElementById('lock-overlay');\
+            const msg = document.getElementById('unlock-msg');\
+            const potentialText = document.getElementById('potential-text');\
+\
+            if (hiddenBar.style.width === '0px' || hiddenBar.style.width === '') \{\
+                hiddenBar.style.width = '60%';\
+                hiddenBar.style.opacity = '1';\
+                overlay.style.display = 'none';\
+                msg.style.opacity = '1';\
+                potentialText.innerText = '\uc0\u21097 \u20313 \u28508 \u33021 \u65306 60% (\u24050 \u28608 \u27963 )';\
+                potentialText.classList.add('text-green-600', 'font-bold');\
+            \}\
+        \}\
+\
+        // --- Interaction: Chart.js (Supercompensation) ---\
+        let growthChart;\
+        \
+        document.addEventListener('DOMContentLoaded', () => \{\
+            const ctx = document.getElementById('growthChart').getContext('2d');\
+            \
+            // Initial Data: Baseline state\
+            const initialData = \{\
+                labels: ['\uc0\u36215 \u22987 ', '\u35757 \u32451 \u20013 ', '\u21147 \u31469 \u28857 ', '\u20241 \u24687 \u26399 ', '\u24674 \u22797 ', '\u36229 \u37327 \u24674 \u22797 '],\
+                datasets: [\{\
+                    label: '\uc0\u33021 \u21147 \u27700 \u24179 ',\
+                    data: [100, 90, 60, 65, 95, 120],\
+                    borderColor: '#4299e1',\
+                    backgroundColor: 'rgba(66, 153, 225, 0.2)',\
+                    borderWidth: 3,\
+                    pointBackgroundColor: ['#a0aec0', '#ed8936', '#e53e3e', '#48bb78', '#4299e1', '#805ad5'],\
+                    pointRadius: 6,\
+                    fill: true,\
+                    tension: 0.4\
+                \}]\
+            \};\
+\
+            const config = \{\
+                type: 'line',\
+                data: initialData,\
+                options: \{\
+                    responsive: true,\
+                    maintainAspectRatio: false,\
+                    interaction: \{\
+                        intersect: false,\
+                        mode: 'index',\
+                    \},\
+                    plugins: \{\
+                        tooltip: \{\
+                            callbacks: \{\
+                                label: function(context) \{\
+                                    const labels = [\
+                                        '\uc0\u29366 \u24577 : \u27491 \u24120 ',\
+                                        '\uc0\u29366 \u24577 : \u28040 \u32791 \u20013 ',\
+                                        '\uc0\u29366 \u24577 : \u32908 \u32905 \u32420 \u32500 \u25749 \u35010  (\u19979 \u35746 \u21333 )',\
+                                        '\uc0\u29366 \u24577 : \u30561 \u30496 \u19982 \u33829 \u20859 \u34917 \u20805 ',\
+                                        '\uc0\u29366 \u24577 : \u36880 \u28176 \u22797 \u21407 ',\
+                                        '\uc0\u29366 \u24577 : \u33021 \u21147 \u21319 \u32423  (\u25910 \u36135 )'\
+                                    ];\
+                                    return labels[context.dataIndex] + ` ($\{context.raw\}%)`;\
+                                \}\
+                            \}\
+                        \},\
+                        legend: \{ display: false \}\
+                    \},\
+                    scales: \{\
+                        y: \{\
+                            beginAtZero: false,\
+                            min: 40,\
+                            max: 140,\
+                            grid: \{ borderDash: [5, 5] \},\
+                            title: \{ display: true, text: '\uc0\u36523 \u24515 \u33021 \u37327  / \u32908 \u32905 \u21147 \u37327 ' \}\
+                        \},\
+                        x: \{\
+                            grid: \{ display: false \}\
+                        \}\
+                    \},\
+                    animation: \{\
+                        duration: 2000,\
+                        easing: 'easeOutQuart'\
+                    \}\
+                \}\
+            \};\
+\
+            growthChart = new Chart(ctx, config);\
+        \});\
+\
+        function simulateTraining() \{\
+            // Reset and re-animate chart to visualize the process\
+            growthChart.data.datasets[0].data = [100, 100, 100, 100, 100, 100];\
+            growthChart.update('none'); // Instant reset\
+\
+            setTimeout(() => \{\
+                growthChart.data.datasets[0].data = [100, 90, 60, 65, 95, 120];\
+                growthChart.update();\
+            \}, 100);\
+        \}\
+\
+        // --- Interaction: Quiz Logic ---\
+        function handleQuiz(step, answer) \{\
+            const step1 = document.getElementById('step-1');\
+            const step2 = document.getElementById('step-2');\
+            \
+            // Hide current step\
+            if(step === 1) step1.classList.add('hidden');\
+            if(step === 2) step2.classList.add('hidden');\
+\
+            // Logic Tree\
+            if (step === 1) \{\
+                if (answer === 'yes') \{\
+                    // Game Test: YES -> Fatigue/Laziness\
+                    document.getElementById('result-fatigue').classList.remove('hidden');\
+                \} else \{\
+                    // Game Test: NO -> Check Progress (Burnout pathway)\
+                    step2.classList.remove('hidden');\
+                \}\
+            \} else if (step === 2) \{\
+                if (answer === 'yes') \{\
+                    // Progress Test: YES -> Growing Pain\
+                    document.getElementById('result-growth').classList.remove('hidden');\
+                \} else \{\
+                    // Progress Test: NO -> True Burnout/Failure\
+                    document.getElementById('result-burnout').classList.remove('hidden');\
+                \}\
+            \}\
+        \}\
+\
+        function resetQuiz() \{\
+            // Hide all results\
+            document.getElementById('result-fatigue').classList.add('hidden');\
+            document.getElementById('result-growth').classList.add('hidden');\
+            document.getElementById('result-burnout').classList.add('hidden');\
+            \
+            // Show step 1\
+            document.getElementById('step-1').classList.remove('hidden');\
+        \}\
+\
+    </script>\
+</body>\
+</html>}
